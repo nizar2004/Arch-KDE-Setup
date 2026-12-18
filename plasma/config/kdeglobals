@@ -1,15 +1,17 @@
 [ColorEffects:Disabled]
-Color=88,91,112
+ChangeSelectionColor=
+Color=88,90,94
 ColorAmount=0
 ColorEffect=0
 ContrastAmount=0.65
 ContrastEffect=1
+Enable=
 IntensityAmount=0.1
 IntensityEffect=2
 
 [ColorEffects:Inactive]
 ChangeSelectionColor=true
-Color=108,112,134
+Color=112,116,122
 ColorAmount=0.025
 ColorEffect=2
 ContrastAmount=0.1
@@ -19,120 +21,121 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=20,20,30
-BackgroundNormal=12,12,18
-DecorationFocus=203,166,247
-DecorationHover=203,166,247
-ForegroundActive=148,226,213
-ForegroundInactive=127,132,156
-ForegroundLink=203,166,247
+BackgroundAlternate=18,18,19
+BackgroundNormal=12,12,13
+DecorationFocus=110,117,125
+DecorationHover=110,117,125
+ForegroundActive=140,146,153
+ForegroundInactive=122,125,130
+ForegroundLink=110,117,125
 ForegroundNegative=243,139,168
 ForegroundNeutral=250,179,135
-ForegroundNormal=205,214,244
+ForegroundNormal=218,220,223
 ForegroundPositive=166,227,161
-ForegroundVisited=245,194,231
+ForegroundVisited=130,134,140
 
 [Colors:Complementary]
-BackgroundAlternate=17,17,26
-BackgroundNormal=9,9,14
-DecorationFocus=203,166,247
-DecorationHover=203,166,247
-ForegroundActive=148,226,213
-ForegroundInactive=127,132,156
-ForegroundLink=203,166,247
+BackgroundAlternate=15,15,16
+BackgroundNormal=8,8,9
+DecorationFocus=110,117,125
+DecorationHover=110,117,125
+ForegroundActive=140,146,153
+ForegroundInactive=122,125,130
+ForegroundLink=110,117,125
 ForegroundNegative=243,139,168
 ForegroundNeutral=250,179,135
-ForegroundNormal=205,214,244
+ForegroundNormal=218,220,223
 ForegroundPositive=166,227,161
-ForegroundVisited=245,194,231
+ForegroundVisited=130,134,140
 
 [Colors:Header]
-BackgroundAlternate=12,12,18
-BackgroundNormal=9,9,14
-DecorationFocus=203,166,247
-DecorationHover=203,166,247
-ForegroundActive=148,226,213
-ForegroundInactive=127,132,156
-ForegroundLink=203,166,247
+BackgroundAlternate=12,12,13
+BackgroundNormal=9,9,10
+DecorationFocus=110,117,125
+DecorationHover=110,117,125
+ForegroundActive=140,146,153
+ForegroundInactive=122,125,130
+ForegroundLink=110,117,125
 ForegroundNegative=243,139,168
 ForegroundNeutral=250,179,135
-ForegroundNormal=205,214,244
+ForegroundNormal=218,220,223
 ForegroundPositive=166,227,161
-ForegroundVisited=245,194,231
+ForegroundVisited=130,134,140
 
 [Colors:Header][Inactive]
-BackgroundAlternate=9,9,14
-BackgroundNormal=12,12,18
-DecorationFocus=203,166,247
-DecorationHover=203,166,247
-ForegroundActive=148,226,213
-ForegroundInactive=127,132,156
-ForegroundLink=203,166,247
+BackgroundAlternate=18,18,19
+BackgroundNormal=12,12,13
+DecorationFocus=110,117,125
+DecorationHover=110,117,125
+ForegroundActive=140,146,153
+ForegroundInactive=122,125,130
+ForegroundLink=110,117,125
 ForegroundNegative=243,139,168
 ForegroundNeutral=250,179,135
-ForegroundNormal=205,214,244
+ForegroundNormal=218,220,223
 ForegroundPositive=166,227,161
-ForegroundVisited=245,194,231
+ForegroundVisited=130,134,140
 
 [Colors:Selection]
-BackgroundAlternate=180,190,254
-BackgroundNormal=203,166,247
-DecorationFocus=203,166,247
-DecorationHover=203,166,247
-ForegroundActive=7,7,11
-ForegroundInactive=69,71,90
-ForegroundLink=7,7,11
+BackgroundAlternate=145,151,158
+BackgroundNormal=110,117,125
+DecorationFocus=110,117,125
+DecorationHover=110,117,125
+ForegroundActive=10,10,11
+ForegroundInactive=69,71,75
+ForegroundLink=10,10,11
 ForegroundNegative=87,31,42
 ForegroundNeutral=100,71,27
-ForegroundNormal=7,7,11
+ForegroundNormal=10,10,11
 ForegroundPositive=42,76,50
 ForegroundVisited=69,31,58
 
 [Colors:Tooltip]
-BackgroundAlternate=12,12,18
-BackgroundNormal=5,5,8
-DecorationFocus=203,166,247
-DecorationHover=203,166,247
-ForegroundActive=148,226,213
-ForegroundInactive=127,132,156
-ForegroundLink=203,166,247
+BackgroundAlternate=12,12,13
+BackgroundNormal=5,5,6
+DecorationFocus=110,117,125
+DecorationHover=110,117,125
+ForegroundActive=140,146,153
+ForegroundInactive=122,125,130
+ForegroundLink=110,117,125
 ForegroundNegative=243,139,168
 ForegroundNeutral=250,179,135
-ForegroundNormal=205,214,244
+ForegroundNormal=218,220,223
 ForegroundPositive=166,227,161
-ForegroundVisited=245,194,231
+ForegroundVisited=130,134,140
 
 [Colors:View]
-BackgroundAlternate=17,17,26
-BackgroundNormal=7,7,11
-DecorationFocus=203,166,247
-DecorationHover=203,166,247
-ForegroundActive=148,226,213
-ForegroundInactive=127,132,156
-ForegroundLink=203,166,247
+BackgroundAlternate=15,15,16
+BackgroundNormal=7,7,8
+DecorationFocus=110,117,125
+DecorationHover=110,117,125
+ForegroundActive=140,146,153
+ForegroundInactive=122,125,130
+ForegroundLink=110,117,125
 ForegroundNegative=243,139,168
 ForegroundNeutral=250,179,135
-ForegroundNormal=205,214,244
+ForegroundNormal=218,220,223
 ForegroundPositive=166,227,161
-ForegroundVisited=245,194,231
+ForegroundVisited=130,134,140
 
 [Colors:Window]
-BackgroundAlternate=20,20,30
-BackgroundNormal=12,12,18
-DecorationFocus=203,166,247
-DecorationHover=203,166,247
-ForegroundActive=148,226,213
-ForegroundInactive=127,132,156
-ForegroundLink=203,166,247
+BackgroundAlternate=18,18,19
+BackgroundNormal=12,12,13
+DecorationFocus=110,117,125
+DecorationHover=110,117,125
+ForegroundActive=140,146,153
+ForegroundInactive=122,125,130
+ForegroundLink=110,117,125
 ForegroundNegative=243,139,168
 ForegroundNeutral=250,179,135
-ForegroundNormal=205,214,244
+ForegroundNormal=218,220,223
 ForegroundPositive=166,227,161
-ForegroundVisited=245,194,231
+ForegroundVisited=130,134,140
 
 [General]
 BrowserApplication=google-chrome.desktop
-ColorScheme=MidnightMauve
+ColorScheme=MidnightGraphite
+ColorSchemeHash=460c3eac51e76070bd61d2c79899a902c97084cb
 TerminalApplication=ghostty
 TerminalService=com.mitchellh.ghostty.desktop
 XftAntialias=true
@@ -143,6 +146,9 @@ font=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 menuFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 smallestReadableFont=Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 toolBarFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+
+[Icons]
+Theme=My Icons
 
 [KDE]
 LookAndFeelPackage=org.kde.breezedark.desktop
@@ -159,7 +165,7 @@ Show Inline Previews=true
 Show Preview=false
 Show Speedbar=true
 Show hidden files=false
-Sort by=Name
+Sort by=Date
 Sort directories first=true
 Sort hidden files last=false
 Sort reversed=false
@@ -170,10 +176,9 @@ View Style=DetailTree
 Theme=freedawn-white
 
 [WM]
-activeBackground=12,12,18
-activeBlend=205,214,244
-activeForeground=205,214,244
-inactiveBackground=7,7,11
-inactiveBlend=127,132,156
-inactiveForeground=127,132,156
-
+activeBackground=12,12,13
+activeBlend=218,220,223
+activeForeground=218,220,223
+inactiveBackground=7,7,8
+inactiveBlend=122,125,130
+inactiveForeground=122,125,130
