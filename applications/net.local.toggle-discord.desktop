@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Toggle Discord
+Comment=Focus Discord, or close it back to the tray
+Exec=/usr/local/bin/toggle-discord
+Icon=discord
+NoDisplay=true
+StartupNotify=false
+Terminal=false
+Categories=Network;InstantMessaging;

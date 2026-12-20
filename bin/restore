@@ -623,7 +623,78 @@ else
     fi
 fi
 
-# ── 6b: dark theme guard ──────────────────────────────────────────────────────
+# ── 6b: Discord toggle shortcut ───────────────────────────────────────────────
+# A global Meta+Shift+D shortcut that focuses Discord, closes the focused
+# Discord window back to the tray, or reveals it when it is tray-only. Uses
+# kdotool so it works on Plasma 6 Wayland as well as X11.
+install_kdotool() {
+    if command -v kdotool >/dev/null 2>&1 || [ -x "$HOME/.local/bin/kdotool" ]; then
+        return 0
+    fi
+
+    case "$(uname -m)" in
+        x86_64) ;;
+        *) warn "kdotool: unsupported architecture $(uname -m) — Discord toggle disabled"; return 1 ;;
+    esac
+
+    local url="https://github.com/jinliu/kdotool/releases/download/v0.3.0/kdotool-0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+    local sha="2079cc1d492b6e83e04def4d9376e34fcb36a4e3bdc637c8c2ee6fa547ce90ff"
+    local tmp
+    tmp="$(mktemp -d)"
+
+    if ! curl -fsSL "$url" -o "$tmp/kdotool.tar.gz"; then
+        warn "could not download kdotool — Discord toggle disabled"
+        rm -rf "$tmp"
+        return 1
+    fi
+
+    if ! printf '%s  %s\n' "$sha" "$tmp/kdotool.tar.gz" | sha256sum --check --status; then
+        warn "kdotool checksum mismatch — Discord toggle disabled"
+        rm -rf "$tmp"
+        return 1
+    fi
+
+    tar -xzf "$tmp/kdotool.tar.gz" -C "$tmp"
+    mkdir -p "$HOME/.local/bin"
+    install -m 755 "$tmp/kdotool" "$HOME/.local/bin/kdotool"
+    rm -rf "$tmp"
+}
+
+install_discord_toggle() {
+    local src="$DOTFILES/bin/toggle-discord.sh"
+    local desktop_src="$DOTFILES/applications/net.local.toggle-discord.desktop"
+    local desktop_dst="$HOME/.local/share/applications/net.local.toggle-discord.desktop"
+
+    [ -f "$src" ] || { warn "toggle-discord.sh missing from the repo — skipped"; return 0; }
+    [ -f "$desktop_src" ] || { warn "toggle Discord desktop entry missing from the repo — skipped"; return 0; }
+
+    if [ "$DRY" -eq 1 ]; then
+        dry "link /usr/local/bin/toggle-discord → bin/toggle-discord.sh"
+        dry "install net.local.toggle-discord.desktop → ~/.local/share/applications"
+        dry "bind Meta+Shift+D in kglobalshortcutsrc"
+        return 0
+    fi
+
+    step "Discord toggle shortcut"
+    sudo ln -sf "$src" /usr/local/bin/toggle-discord
+    mkdir -p "$HOME/.local/share/applications"
+    cp -a "$desktop_src" "$desktop_dst"
+
+    if ! install_kdotool; then
+        warn "Discord toggle installed, but kdotool is missing — press the shortcut after installing it"
+    fi
+
+    # Plasma 6 service shortcuts are single-field (`_launch=Meta+Shift+D`) and
+    # become live at the next login, just like the replay shortcuts above.
+    grep -qF '[services][net.local.toggle-discord.desktop]' "$HOME/.config/kglobalshortcutsrc" 2>/dev/null || \
+        printf '\n[services][net.local.toggle-discord.desktop]\n_launch=Meta+Shift+D\n\n' >> "$HOME/.config/kglobalshortcutsrc"
+    command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
+    ok "Discord toggle: Meta+Shift+D (live at next login)"
+}
+
+install_discord_toggle
+
+# ── 6c: dark theme guard ──────────────────────────────────────────────────────
 # The wallpaper rotation is Plasma's own org.kde.slideshow engine (phase 4) and
 # the adaptive accent colour was dropped on request — rice-theme-guard stays as
 # the watchdog: if a colour scheme ever gets applied with a dangling name,
@@ -677,7 +748,7 @@ else
     fi
 fi
 
-# ── 6c: Brave Origin → direct-network namespace (VPN bypass) ─────────────────
+# ── 6d: Brave Origin → direct-network namespace (VPN bypass) ─────────────────
 # Brave Origin runs inside the 'rice-direct' namespace: a private network
 # stack where the ikuuu VPN policy rules don't exist, so the browser uses the
 # plain WiFi while every other application keeps the tunnel.
@@ -709,8 +780,8 @@ fi
 
 # ── install the global commands ───────────────────────────────────────────────
 phase 7 7 "global commands"
-CMDS=(backup restore kdeconnect-sync gsr-replay-watch gsr-replay-ctl rice-theme-guard)
-[ "$RICE_KDECONNECT" = 1 ] || CMDS=(backup restore gsr-replay-watch gsr-replay-ctl rice-theme-guard)
+CMDS=(backup restore kdeconnect-sync gsr-replay-watch gsr-replay-ctl rice-theme-guard toggle-discord)
+[ "$RICE_KDECONNECT" = 1 ] || CMDS=(backup restore gsr-replay-watch gsr-replay-ctl rice-theme-guard toggle-discord)
 for c in "${CMDS[@]}"; do
     spin_run "/usr/local/bin/$c → $DOTFILES/bin/$c" -- sudo ln -sf "$DOTFILES/bin/$c" "/usr/local/bin/$c"
 done

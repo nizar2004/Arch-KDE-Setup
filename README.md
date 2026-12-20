@@ -46,6 +46,7 @@ Other flags: `--dir <path>` (where to clone, default `~/dotfiles`), `--repo <url
 | 🖼️ **Wallpapers** | `~/Pictures/Wallpaper/` wired to Plasma's **Slideshow** engine. |
 | 🔋 **Power & lock** | **Never sleeps** (any power source), **screen off after 1 h** of inactivity, **lid close on AC → screen off only**, **no lock screen and no password** — enforced in `powerdevilrc` + `kscreenlockerrc` and applied live during `restore`. |
 | 🎛️ **ASUS / ROG** | `restore` installs **rog-control-center**, **asusctl**, **discord** and **power-profiles-daemon** via pacman, then enables the PPD service and restarts `asusd`. |
+| ⌨️ **Discord toggle** | **Meta+Shift+D** focuses Discord, closes the focused Discord window back to the tray, or reveals it when it is tray-only. Works on Plasma 6 Wayland via `kdotool` and is installed by `restore`. |
 
 ## 🗂️ Repository layout
 
@@ -56,6 +57,7 @@ Other flags: `--dir <path>` (where to clone, default `~/dotfiles`), `--repo <url
 │   ├── backup            # snapshot this machine → repo → push
 │   ├── restore           # rebuild the rice on a fresh install
 │   ├── kdeconnect-sync   # push the rice's remote commands to paired phones
+│   ├── toggle-discord.sh # Meta+Shift+D Discord focus/tray toggle
 │   └── kc-display        # switch laptop panel ↔ external monitor (KDE Wayland)
 ├── config/
 │   ├── fish/             # → ~/.config/fish
@@ -69,7 +71,7 @@ Other flags: `--dir <path>` (where to clone, default `~/dotfiles`), `--repo <url
 │   │   └── plasma_icons/ # panel launcher icons
 │   └── desktoptheme/     # SmallTaskIcons (29 px taskbar icons)
 ├── systemd/user/         # pairing watcher: auto-add commands to new phones
-├── applications/         # KDE shortcut entries (replay save/stop/start)
+├── applications/         # KDE shortcut entries (replay save/stop/start, Discord toggle)
 ├── environment.d/        # render desktop on the NVIDIA GPU (replay capture fix)
 ├── wallpapers/           # → ~/Pictures/Wallpaper
 └── fonts/                # user fonts (if any) → ~/.local/share/fonts
@@ -140,6 +142,20 @@ panel and an external monitor on hybrid-GPU laptops):
   NVENC). Takes effect on the next login. Revert: delete the file,
   log out/in.
 - Shortcuts: **Meta+R** save clip · **Meta+F8** stop · **Meta+F10** start
+
+## ⌨️ Discord toggle
+
+`restore` also installs a global **Meta+Shift+D** shortcut:
+
+| State | Pressing Meta+Shift+D |
+| --- | --- |
+| Discord is focused | closes the window and leaves the app in the tray |
+| Discord is open but unfocused | raises and focuses it |
+| Discord is tray-only or closed | launches/reveals it |
+
+It uses `kdotool`, so it works on **Plasma 6 Wayland** as well as X11. On x86_64
+machines `restore` installs the official `kdotool` release binary into
+`~/.local/bin/kdotool` when it is not already present.
 
 ## 🖥️ kc-display
 
