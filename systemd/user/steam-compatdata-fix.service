@@ -1,0 +1,6 @@
+[Unit]
+Description=Move new NTFS Steam compatdata dirs to ext4 home + symlink
+
+[Service]
+Type=oneshot
+ExecStart=%h/dotfiles/bin/steam-compatdata-fix

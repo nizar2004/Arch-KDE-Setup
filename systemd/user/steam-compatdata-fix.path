@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch NTFS Steam library for new Proton compatdata dirs
+
+[Path]
+PathModified=/mnt/games/SteamLibrary/steamapps/compatdata/
+
+[Install]
+WantedBy=default.target

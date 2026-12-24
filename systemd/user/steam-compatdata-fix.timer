@@ -1,0 +1,9 @@
+[Unit]
+Description=Periodically repair Steam compatdata symlinks
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

@@ -778,10 +778,32 @@ else
     fi
 fi
 
+# ── 6e: Steam NTFS compatdata guard ──────────────────────────────────────────
+# Proton games installed on the NTFS library (/mnt/games) get their
+# compatdata/<appid> created on NTFS, where ntfs3 cannot create the Wine
+# prefix symlinks (OSError EINVAL on '../drive_c') — every Proton game would
+# fail to launch. The fixer moves new compatdata dirs to the ext4 home library
+# and symlinks them back: a path watcher fires it the moment Steam creates a
+# dir, and a timer re-runs it every 5 minutes to repair dangling symlinks.
+if [ "$DRY" -eq 1 ]; then
+    dry "install steam-compatdata-fix.{service,path,timer}"
+    dry "systemctl --user enable --now steam-compatdata-fix.path steam-compatdata-fix.timer"
+else
+    run mkdir -p "$HOME/.config/systemd/user"
+    step "steam compatdata guard -> ~/.config/systemd/user"
+    for u in steam-compatdata-fix.service steam-compatdata-fix.path steam-compatdata-fix.timer; do
+        [ -f "$DOTFILES/systemd/user/$u" ] && cp -a "$DOTFILES/systemd/user/$u" "$HOME/.config/systemd/user/$u"
+    done
+    systemctl --user daemon-reload
+    systemctl --user enable --now steam-compatdata-fix.path 2>/dev/null || true
+    systemctl --user enable --now steam-compatdata-fix.timer 2>/dev/null || true
+    ok "Proton prefixes kept on ext4 (NTFS library guarded)"
+fi
+
 # ── install the global commands ───────────────────────────────────────────────
 phase 7 7 "global commands"
-CMDS=(backup restore kdeconnect-sync gsr-replay-watch gsr-replay-ctl rice-theme-guard toggle-discord)
-[ "$RICE_KDECONNECT" = 1 ] || CMDS=(backup restore gsr-replay-watch gsr-replay-ctl rice-theme-guard toggle-discord)
+CMDS=(backup restore kdeconnect-sync gsr-replay-watch gsr-replay-ctl rice-theme-guard toggle-discord steam-compatdata-fix)
+[ "$RICE_KDECONNECT" = 1 ] || CMDS=(backup restore gsr-replay-watch gsr-replay-ctl rice-theme-guard toggle-discord steam-compatdata-fix)
 for c in "${CMDS[@]}"; do
     spin_run "/usr/local/bin/$c → $DOTFILES/bin/$c" -- sudo ln -sf "$DOTFILES/bin/$c" "/usr/local/bin/$c"
 done

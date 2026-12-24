@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# =============================================================================
+#  steam-compatdata-fix — keep Proton prefixes off the NTFS Steam library
+#
+#  Why: Steam installs a new Proton game's compatdata/<appid> as a REAL
+#  directory on the NTFS library. The ntfs3 driver cannot create the Wine
+#  prefix's internal symlinks (OSError: [Errno 22] Invalid argument:
+#  '../drive_c'), so every Proton game installed there fails to launch.
+#
+#  Fix: move new compatdata dirs to the ext4 home library and leave a symlink
+#  behind. Also repairs dangling symlinks (missing targets in home).
+#
+#  Runs automatically via steam-compatdata-fix.path (systemd user unit);
+#  safe to run manually at any time — fully idempotent.
+# =============================================================================
+set -euo pipefail
+
+NTFS_COMPAT="/mnt/games/SteamLibrary/steamapps/compatdata"
+HOME_COMPAT="$HOME/.local/share/Steam/steamapps/compatdata"
+
+[ -d "$NTFS_COMPAT" ] || exit 0   # library not mounted — nothing to do
+mkdir -p "$HOME_COMPAT"
+
+shopt -s nullglob
+changed=0
+
+for entry in "$NTFS_COMPAT"/*; do
+    id="$(basename "$entry")"
+    target="$HOME_COMPAT/$id"
+
+    # dangling symlink (home target was deleted) -> recreate the target
+    if [ -L "$entry" ] && [ ! -e "$entry" ]; then
+        mkdir -p "$target"
+        echo "repaired dangling symlink: $id"
+        changed=$((changed + 1))
+        continue
+    fi
+
+    # real directory on NTFS -> move to home + symlink back
+    if [ -d "$entry" ] && [ ! -L "$entry" ]; then
+        if [ -e "$target" ]; then
+            if [ -z "$(ls -A "$entry")" ]; then
+                rmdir "$entry"          # fresh empty duplicate, home wins
+            else
+                echo "skipped $id: exists on both sides, NTFS copy not empty" >&2
+                continue
+            fi
+        else
+            mv "$entry" "$target"
+        fi
+        ln -s "$target" "$entry"
+        echo "converted to symlink: $id -> $target"
+        changed=$((changed + 1))
+    fi
+done
+
+exit 0
