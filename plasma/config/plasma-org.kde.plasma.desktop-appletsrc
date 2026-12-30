@@ -81,7 +81,8 @@ immutability=1
 plugin=com.github.kenansalar.plasma-gnome-pager
 
 [Containments][2][Applets][58][Configuration][Appearance]
-pillWidthFactor=3.5
+hoverOpacity=0.78
+pillWidthFactor=2.4
 
 [Containments][2][Applets][58][Configuration][ConfigDialog]
 DialogHeight=630
@@ -98,7 +99,7 @@ immutability=1
 lastScreen=0
 location=0
 plugin=org.kde.plasma.systemtray
-popupHeight=280
+popupHeight=274
 popupWidth=270
 wallpaperplugin=org.kde.image
 
@@ -210,10 +211,10 @@ DialogWidth=810
 
 [Containments][2][Applets][7][General]
 disabledStatusNotifiers=Free Download Manager,xdg-desktop-portal-kde,gpu-screen-recorder-ui
-extraItems=org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.cameraindicator,org.kde.plasma.battery,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.plasma.brightness,org.kde.plasma.clipboard,org.kde.plasma.notifications,org.kde.kscreen,org.kde.plasma.vault,org.kde.plasma.weather,org.kde.plasma.printmanager,org.kde.kupapplet,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.kdeconnect,com.nizar.shutdown-timer,org.nizar.prayertimes
+extraItems=org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.cameraindicator,org.kde.plasma.battery,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.plasma.brightness,org.kde.plasma.clipboard,org.kde.plasma.notifications,org.kde.kscreen,org.kde.plasma.vault,org.kde.plasma.weather,org.kde.plasma.printmanager,org.kde.kupapplet,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.kdeconnect,com.nizar.shutdown-timer
 hiddenItems=org.kde.kdeconnect,org.kde.plasma.clipboard,Cachy-Update,5WC8P5rqmt,JX629GHynV,speedifyui,ZapZap,Easy Effects,D2CV3mNxd-,org.kde.plasma.notifications,L7SbV9Lr1Z,ROG Control Center,shelly.shellyorg.Notifications,cVAb1iRKAf,com.nizar.shutdown-timer,wechat,org.nizar.prayertimes
 iconSpacing=1
-knownItems=org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.clipboard,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.cameraindicator,org.kde.plasma.battery,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.plasma.brightness,org.kde.plasma.notifications,org.kde.kscreen,org.kde.plasma.vault,org.kde.plasma.weather,org.kde.plasma.printmanager,org.kde.kupapplet,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.kdeconnect,com.nizar.shutdown-timer,org.nizar.prayertimes
+knownItems=org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.clipboard,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.volume,org.kde.plasma.cameraindicator,org.kde.plasma.battery,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.plasma.brightness,org.kde.plasma.notifications,org.kde.kscreen,org.kde.plasma.vault,org.kde.plasma.weather,org.kde.plasma.printmanager,org.kde.kupapplet,org.kde.plasma.bluetooth,org.kde.plasma.keyboardindicator,org.kde.kdeconnect,com.nizar.shutdown-timer
 
 [Containments][2][Applets][7][Shortcuts]
 global=
@@ -237,15 +238,6 @@ plugin=org.kde.plasma.icon
 [Containments][35][Applets][38][Configuration]
 localPath=/home/nizar/.local/share/plasma_icons/brave-origin.desktop
 url=file:///usr/share/applications/brave-origin.desktop
-
-[Containments][35][Applets][39]
-immutability=1
-plugin=org.kde.plasma.icon
-transient=true
-
-[Containments][35][Applets][39][Configuration]
-localPath=/home/nizar/.local/share/plasma_icons/ai.opencode.desktop.desktop
-url=file:///usr/share/applications/ai.opencode.desktop.desktop
 
 [Containments][35][Applets][47]
 immutability=1
@@ -274,11 +266,10 @@ url=file:///usr/share/applications/ai.opencode.desktop.desktop
 [Containments][35][General]
 AppletOrder=47;61;38;63
 
-[Containments][54]
-ItemGeometries-1324x745=Applet-62:816,560,384,176,0;
-ItemGeometries-1707x1067=Applet-62:1200,864,384,192,0;
-ItemGeometriesHorizontal=Applet-62:1200,864,384,192,0;
-activityId=b576219c-411a-45fe-a825-f1fef0f03228
+[Containments][64]
+ItemGeometries-1707x1067=
+ItemGeometriesHorizontal=
+activityId=13de47da-c4c2-44fd-b7a7-ad92ae1490c5
 formfactor=0
 immutability=1
 lastScreen=0
@@ -286,22 +277,10 @@ location=0
 plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.slideshow
 
-[Containments][54][Applets][62]
-immutability=1
-plugin=material.clock
-
-[Containments][54][General]
-changedPositions={}
-iconSize=2
-lastResolution=1707x1067
-positions={"1324x745":["1","12","desktop:/Screenshot_20261217_212237.png","0","8","desktop:/Untitled-1.psd","0","6","desktop:/My Icons.tray-alias-backup-20261216-093645","0","4","desktop:/Nizar's-icons","0","3","desktop:/breeze.backup-20261216-072754","0","0","desktop:/sdaf","0","9","desktop:/My Icons.kaze-variant-backup-20261216-150455","0","7","desktop:/My Icons.kaze-variant-backup-20261216-151733","0","5","desktop:/icon.svg","6","8","desktop:/My Icons","0","1","desktop:/My Icons.status-backup-20261216-075758","0","2"],"1707x1067":["1","16"]}
-sortMode=-1
-
-[Containments][54][Wallpaper][org.kde.slideshow][General]
-Image=file:///home/nizar/Pictures/Wallpaper/squares.png
+[Containments][64][Wallpaper][org.kde.slideshow][General]
+Image=file:///home/nizar/Pictures/Wallpaper/7.jpg
 SlideInterval=1800
 SlidePaths=/home/nizar/Pictures/Wallpaper/
-UncheckedSlides=/home/nizar/Pictures/Wallpaper/2.jpg
 
 [ScreenMapping]
 itemsOnDisabledScreens=

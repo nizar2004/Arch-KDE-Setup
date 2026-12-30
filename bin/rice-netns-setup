@@ -44,6 +44,18 @@ ip -n "$NS" route replace default via "$HOST_IP" dev "$NS_VETH"
 ip rule del from "$SUBNET" lookup main priority 8500 2>/dev/null || true
 ip rule add from "$SUBNET" lookup main priority 8500
 
+# ── local-network bypass: broadcast/multicast/private ranges skip the TUN ────
+# ikuuu's rule 9001 (main + suppress_prefixlength 0) already sends LAN unicast
+# direct, but destinations with NO specific route in main — UDP broadcast
+# 255.255.255.255 (KDE Connect discovery port 1716) and mDNS multicast
+# 224.0.0.251 — fall through to rule 9002 and die inside the tunnel, so the
+# phone and the PC can never discover each other. Route them out the plain
+# LAN interface before ikuuu's rules. Idempotent.
+for net in 255.255.255.255 224.0.0.0/4 192.168.0.0/16 10.0.0.0/8 172.16.0.0/12; do
+    ip rule del to "$net" lookup main priority 8000 2>/dev/null || true
+    ip rule add to "$net" lookup main priority 8000
+done
+
 # ── NAT out the WAN interface ────────────────────────────────────────────────
 iptables -t nat -C POSTROUTING -s "$SUBNET" -o "$WAN" -j MASQUERADE 2>/dev/null || \
     iptables -t nat -A POSTROUTING -s "$SUBNET" -o "$WAN" -j MASQUERADE
